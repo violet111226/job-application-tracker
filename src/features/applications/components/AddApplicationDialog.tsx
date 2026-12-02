@@ -2,7 +2,9 @@
 
 import { Plus, X } from "lucide-react";
 import { useEffect, useState, type FormEvent } from "react";
+import { DatePicker } from "@/components/ui/DatePicker";
 import { APPLICATION_STATUSES } from "@/lib/application-store";
+import { getLocalDateString } from "@/lib/utils";
 import type { Application, ApplicationStatus, WorkArrangement } from "@/types/application";
 
 export function AddApplicationDialog({
@@ -18,6 +20,8 @@ export function AddApplicationDialog({
 }) {
   const [status, setStatus] = useState<ApplicationStatus>(application?.status ?? "Applied");
   const [workArrangement, setWorkArrangement] = useState<WorkArrangement>(application?.workArrangement ?? "Hybrid");
+  const [applicationDate, setApplicationDate] = useState(application?.applicationDate ?? getLocalDateString());
+  const [followUpDate, setFollowUpDate] = useState(application?.followUpDate ?? "");
   const readOnly = Boolean(onView);
 
   useEffect(() => {
@@ -104,7 +108,7 @@ export function AddApplicationDialog({
                 <div className="form-grid form-grid-two">
                   <label className="form-field"><span className="field-label">Position applied for<span className="required-mark">*</span></span><input className="control" name="position" defaultValue={application?.position ?? ""} required /></label>
                   <label className="form-field"><span className="field-label">Job posting URL</span><input className="control" name="postingUrl" defaultValue={application?.postingUrl ?? ""} type="url" /></label>
-                  <label className="form-field"><span className="field-label">Application date<span className="required-mark">*</span></span><input className="control" name="applicationDate" defaultValue={application?.applicationDate ?? new Date().toISOString().slice(0, 10)} required type="date" /></label>
+                  <label className="form-field"><span className="field-label">Application date<span className="required-mark">*</span></span><DatePicker className="date-picker-form-trigger" dateFormat="DD/MM/YYYY" disabled={readOnly} label="Application date" name="applicationDate" onChange={setApplicationDate} value={applicationDate} /></label>
                   <label className="form-field"><span className="field-label">Application status</span><select className="control" value={status} onChange={(event) => setStatus(event.target.value as ApplicationStatus)}>
                     {APPLICATION_STATUSES.map((item) => <option key={item}>{item}</option>)}
                   </select></label>
@@ -152,7 +156,7 @@ export function AddApplicationDialog({
                   <label className="form-field"><span className="field-label">Interview notes</span><textarea className="control textarea" name="interviewNotes" defaultValue={application?.interviewNotes ?? application?.notes ?? ""} /></label>
                   <label className="form-field"><span className="field-label">Additional remarks</span><textarea className="control textarea" name="additionalRemarks" defaultValue={application?.additionalRemarks ?? ""} /></label>
                   <label className="form-field"><span className="field-label">Personal notes</span><textarea className="control textarea" name="notes" defaultValue={application?.notes ?? ""} /></label>
-                  <label className="form-field"><span className="field-label">Follow-up date</span><input className="control" name="followUpDate" defaultValue={application?.followUpDate ?? ""} type="date" /></label>
+                  <label className="form-field"><span className="field-label">Follow-up date</span><DatePicker className="date-picker-form-trigger" clearable dateFormat="DD/MM/YYYY" disabled={readOnly} label="Follow-up date" name="followUpDate" onChange={setFollowUpDate} onClear={() => setFollowUpDate("")} placeholder="Select a follow-up date" value={followUpDate || null} /></label>
                 </div>
               </section>
             </fieldset>

@@ -68,7 +68,7 @@ export default function DashboardPage() {
       <section className="panel applications-panel">
         <div className="panel-heading applications-heading"><div><h2>Recent Applications</h2><p>{visible.length} application{visible.length === 1 ? "" : "s"}</p></div><button className="text-link" onClick={() => router.push("/applications")}>View all</button></div>
         <ApplicationFilters search={search} onSearch={(value) => { setSearch(value); setPage(1); }} />
-        {!isLoaded ? <div className="empty-state"><p>Loading your applications…</p></div> : <ApplicationTable applications={pageApplications} sortDirection={sort} onToggleSort={() => setSort((value) => value === "desc" ? "asc" : "desc")} onView={(item) => { setSelected(item); setDialog("view"); }} onEdit={(item) => { setSelected(item); setDialog("edit"); }} onDelete={setDeleteTarget} onStatusChange={(item, nextStatus) => saveApplication({ ...item, status: nextStatus })} />}
+        {!isLoaded ? <div className="empty-state"><p>Loading your applications…</p></div> : <ApplicationTable applications={pageApplications} sortDirection={sort} onToggleSort={() => setSort((value) => value === "desc" ? "asc" : "desc")} onView={(item) => { setSelected(item); setDialog("view"); }} onEdit={(item) => { setSelected(item); setDialog("edit"); }} onDelete={setDeleteTarget} onStatusChange={(item, nextStatus) => saveApplication({ ...item, status: nextStatus })} onDateChange={(item, date) => saveApplication({ ...item, applicationDate: date })} />}
       </section>
       {isLoaded ? <SectionPagination currentPage={currentPage} pageCount={pageCount} totalItems={visible.length} pageSize={PAGE_SIZE} onPageChange={setPage} /> : null}
 
